@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NextWave Web creates modern, mobile-friendly websites for small businesses and entrepreneurs.">
+  <title>NextWave Web | Your Business. Your Website. Your Next Wave.</title>
+  <style>
+    :root {
+      --navy: #07172f;
+      --navy-2: #0c2345;
+      --blue: #1687ff;
+      --blue-light: #62b5ff;
+      --white: #ffffff;
+      --muted: #aabbd0;
+      --ink: #10213a;
+      --pale: #f3f7fc;
+      --line: #dce6f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { background: rgba(7,23,47,.96); color: white; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(12px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 850; letter-spacing: -.7px; font-size: 1.25rem; }
+    .brand span { color: var(--blue-light); }
+    .links { display: flex; align-items: center; gap: 26px; font-size: .92rem; color: #d7e3f2; }
+    .links a:hover { color: white; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 9px; background: var(--blue); color: white; font-weight: 750; border: 1px solid var(--blue); transition: .2s ease; cursor: pointer; }
+    .btn:hover { background: #0874e8; transform: translateY(-1px); }
+    .btn.outline { background: transparent; border-color: rgba(255,255,255,.38); }
+    .btn.outline:hover { background: rgba(255,255,255,.1); }
+    .hero { color: white; background: radial-gradient(circle at 82% 28%, rgba(22,135,255,.28), transparent 28%), linear-gradient(130deg, var(--navy), #0b2b55 70%, #0b376a); padding: 104px 0 110px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 52px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #a9d5ff; font-size: .78rem; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-light); box-shadow: 0 0 16px var(--blue-light); }
+    h1 { font-size: clamp(2.7rem, 6vw, 5.15rem); line-height: 1.02; letter-spacing: -3px; margin: 22px 0; max-width: 760px; }
+    h1 span { color: var(--blue-light); }
+    .hero p { color: #c5d4e6; font-size: 1.12rem; line-height: 1.75; max-width: 610px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .hero-card { border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.07); border-radius: 18px; padding: 28px; box-shadow: 0 25px 70px rgba(0,0,0,.2); }
+    .browser { border-radius: 11px; background: #f8fbff; padding: 13px; color: var(--ink); }
+    .browser-top { display: flex; gap: 5px; padding-bottom: 12px; border-bottom: 1px solid #e4ebf3; }
+    .browser-top i { width: 7px; height: 7px; background: #b7c6d8; border-radius: 50%; }
+    .mock { padding: 24px 14px 16px; text-align: center; }
+    .mock small { color: #1687ff; font-weight: 800; letter-spacing: 1px; }
+    .mock h3 { font-size: 1.6rem; margin: 10px 0; letter-spacing: -1px; }
+    .mock p { font-size: .75rem; line-height: 1.5; color: #718198; margin: 0 auto 16px; }
+    .mock-bar { height: 8px; border-radius: 10px; background: #dce9f8; margin: 8px auto; width: 75%; }
+    .mock-bar.short { width: 48%; }
+    .mock-button { display: inline-block; background: #1687ff; width: 90px; height: 25px; border-radius: 5px; margin-top: 8px; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .kicker { color: var(--blue); font-size: .78rem; text-transform: uppercase; font-weight: 850; letter-spacing: 1.5px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -1.5px; margin: 12px 0; color: var(--navy); }
+    .section-head p { color: #64748b; line-height: 1.75; margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { border: 1px solid var(--line); border-radius: 15px; padding: 27px; background: white; }
+    .icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--blue); background: #eaf4ff; border-radius: 12px; font-size: 1.25rem; font-weight: 900; }
+    .card h3 { color: var(--navy); margin: 20px 0 9px; font-size: 1.15rem; }
+    .card p { color: #66758a; line-height: 1.7; font-size: .95rem; margin: 0; }
+    .work { background: var(--pale); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .work-card { background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .work-preview { min-height: 210px; background: linear-gradient(135deg, #0a1d3b, #135ba5); display: grid; place-items: center; padding: 25px; color: white; text-align: center; }
+    .work-preview.alt { background: linear-gradient(135deg, #eaf4ff, #c5e1ff); color: var(--navy); }
+    .preview-window { width: min(310px, 100%); border-radius: 9px; background: rgba(255,255,255,.95); padding: 17px; color: var(--navy); box-shadow: 0 15px 30px rgba(0,0,0,.13); }
+    .preview-window b { display: block; font-size: 1.15rem; margin-bottom: 8px; }
+    .preview-line { height: 6px; border-radius: 8px; background: #d8e7f7; margin: 6px auto; width: 80%; }
+    .preview-line.sm { width: 52%; }
+    .work-info { padding: 22px; }
+    .work-info h3 { margin: 0 0 7px; color: var(--navy); }
+    .work-info p { margin: 0; color: #6b7b90; line-height: 1.6; font-size: .92rem; }
+    .work-note { margin-top: 18px; color: #66758a; font-size: .9rem; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 54px; align-items: center; }
+    .about-panel { background: var(--navy); color: white; border-radius: 18px; padding: 32px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+    .about-panel strong { font-size: 2rem; letter-spacing: -1px; }
+    .about-panel span { color: #9acfff; font-weight: 700; }
+    .about-copy p { color: #64748b; line-height: 1.8; }
+    .about-copy ul { padding-left: 20px; color: #42536a; line-height: 2; }
+    .request { background: var(--navy); color: white; }
+    .request h2 { color: white; }
+    .request .section-head p { color: #bdcce0; }
+    .form-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; align-items: start; }
+    .form-aside p { color: #bdcce0; line-height: 1.75; }
+    .form-aside .slogan { color: #8fcaff; font-weight: 800; margin-top: 26px; }
+    form { background: white; color: var(--ink); padding: 28px; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: .85rem; font-weight: 750; color: #263b56; }
+    input, select, textarea { width: 100%; border: 1px solid #d5dfeb; background: #fbfdff; border-radius: 8px; padding: 12px 13px; font: inherit; color: var(--ink); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(22,135,255,.12); }
+    textarea { min-height: 115px; resize: vertical; }
+    form button { grid-column: 1 / -1; width: 100%; font: inherit; }
+    .form-hint { grid-column: 1 / -1; color: #718198; font-size: .78rem; line-height: 1.5; margin: 0; }
+    .contact-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-chip { border: 1px solid var(--line); padding: 12px 15px; border-radius: 9px; color: #43556d; font-weight: 650; font-size: .9rem; }
+    footer { background: #041126; color: #9fb0c6; padding: 28px 0; font-size: .88rem; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .foot strong { color: white; }
+    .foot a { color: #c7d8ec; }
+    @media (max-width: 800px) {
+      .links { gap: 13px; font-size: .82rem; }
+      .hero-grid, .about-grid, .form-wrap { grid-template-columns: 1fr; }
+      .hero { padding: 76px 0; }
+      .hero-card { max-width: 480px; }
+      .cards { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .nav { align-items: flex-start; padding: 17px 0; flex-direction: column; gap: 13px; }
+      .links { width: 100%; overflow-x: auto; padding-bottom: 3px; }
+      .links a { white-space: nowrap; }
+      h1 { letter-spacing: -2px; }
+      section { padding: 65px 0; }
+      form { grid-template-columns: 1fr; padding: 20px; }
+      .field.full, form button, .form-hint { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">NextWave<span>Web</span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a class="btn" href="#request">Request a Website</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> Websites built for what's next</div>
+        <h1>Your next step starts with a <span>better website.</span></h1>
+        <p>NextWave Web creates modern, professional websites that help small businesses and entrepreneurs build their online presence and make a great first impression.</p>
+        <div class="actions">
+          <a class="btn" href="#request">Start a Project</a>
+          <a class="btn outline" href="#services">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Website design preview">
+        <div class="browser">
+          <div class="browser-top"><i></i><i></i><i></i></div>
+          <div class="mock">
+            <small>YOUR BUSINESS, ONLINE</small>
+            <h3>Make your first<br>impression count.</h3>
+            <p>A clean, modern website designed to move your business forward.</p>
+            <div class="mock-bar"></div><div class="mock-bar short"></div>
+            <span class="mock-button"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">What we do</div>
+        <h2>Everything your business needs to get online.</h2>
+        <p>Whether you're starting from scratch or ready for a refresh, NextWave Web can help you create a website that represents your business.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">✦</div><h3>Custom Website Design</h3><p>Purpose-built website designs that reflect your business, your services, and what makes you different.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Mobile-Friendly Websites</h3><p>Responsive layouts that are easy to use and look polished on phones, tablets, and computers.</p></article>
+        <article class="card"><div class="icon">⟳</div><h3>Redesigns & Updates</h3><p>Give an existing website a fresh look, improve its layout, or update information as your business grows.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Our work</div>
+        <h2>Good ideas deserve a great online home.</h2>
+        <p>This is where examples of NextWave Web projects can be featured as you build your portfolio.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="work-preview"><div class="preview-window"><b>Local Business</b><div class="preview-line"></div><div class="preview-line sm"></div><div class="preview-line"></div></div></div>
+          <div class="work-info"><h3>Small Business Website</h3><p>A sample layout for showcasing services, business information, and a clear way to get in touch.</p></div>
+        </article>
+        <article class="work-card">
+          <div class="work-preview alt"><div class="preview-window"><b>Built for what's next.</b><div class="preview-line"></div><div class="preview-line sm"></div><div class="preview-line"></div></div></div>
+          <div class="work-info"><h3>Modern Website Concept</h3><p>A clean, mobile-friendly concept designed to make a strong first impression.</p></div>
+        </article>
+      </div>
+      <p class="work-note">These are illustrative previews, not completed client projects. Replace them with real projects as your portfolio grows.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-panel"><strong>NextWave<br><span>Web</span></strong><span>Your Business. Your Website. Your Next Wave.</span></div>
+      <div class="about-copy">
+        <div class="kicker">About NextWave Web</div>
+        <h2>Helping businesses take their next step online.</h2>
+        <p>NextWave Web was started with a simple goal: make professional website design more approachable for small businesses and solo entrepreneurs.</p>
+        <p>We focus on clean design, easy navigation, and a strong experience across devices. Every project starts with understanding what your business needs.</p>
+        <ul><li>Clear communication from start to finish</li><li>Design focused on your business goals</li><li>Websites made to work across screen sizes</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="request" id="request">
+    <div class="wrap form-wrap">
+      <div class="form-aside">
+        <div class="kicker">Let's get started</div>
+        <h2>Tell us about your next project.</h2>
+        <p>Have an idea for a new website or want to improve the one you already have? Send a project request and share a few details. We'll use that information to start the conversation.</p>
+        <p class="slogan">Your Business. Your Website. Your Next Wave.</p>
+      </div>
+      <form id="projectForm">
+        <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Name"></div>
+        <div class="field"><label for="email">Your email *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="business">Business name</label><input id="business" name="business" placeholder="Your business"></div>
+        <div class="field"><label for="type">What do you need?</label><select id="type" name="type"><option>New website</option><option>Website redesign</option><option>Website updates</option><option>Not sure yet</option></select></div>
+        <div class="field full"><label for="details">Tell us about your project *</label><textarea id="details" name="details" required placeholder="What does your business do? What would you like your website to include?"></textarea></div>
+        <button class="btn" type="submit">Prepare My Request</button>
+        <p class="form-hint">When submitted, your email app will open with your request ready to send. The site owner must add a real contact email in the website settings before publishing.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Get in touch</div>
+        <h2>Let's build something great.</h2>
+        <p>Have a question before requesting a project? Reach out and let's talk about what your business needs.</p>
+      </div>
+      <div class="contact-row">
+        <a class="contact-chip" href="#request">Request a website ↗</a>
+        <a class="contact-chip" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>NextWave Web</strong> · Your Business. Your Website. Your Next Wave.</div>
+    <div>© <span id="year"></span> NextWave Web</div>
+  </div>
+</footer>
+
+<script>
+  // BEFORE PUBLISHING: replace this with the email address where you want project requests sent.
+  const CONTACT_EMAIL = "jude.savage@icloud.com";
+  // BEFORE PUBLISHING: replace this with your actual Instagram profile URL.
+  const INSTAGRAM_URL = "https://www.instagram.com/nextwave.web/";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const instagramLink = document.getElementById("instagramLink");
+  if (INSTAGRAM_URL.startsWith("https://www.instagram.com/") && !INSTAGRAM_URL.includes("ADD_YOUR_")) {
+    instagramLink.href = INSTAGRAM_URL;
+  } else {
+    instagramLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      alert("Add your actual Instagram profile URL in the website settings before publishing.");
+    });
+  }
+
+  document.getElementById("projectForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (CONTACT_EMAIL.includes("ADD_YOUR_")) {
+      alert("The website owner needs to add a contact email before requests can be sent. You can still preview the form.");
+      return;
+    }
+    const data = new FormData(this);
+    const subject = encodeURIComponent("New NextWave Web Project Request");
+    const body = encodeURIComponent(
+      "Name: " + data.get("name") + "\n" +
+      "Email: " + data.get("email") + "\n" +
+      "Business: " + data.get("business") + "\n" +
+      "Project type: " + data.get("type") + "\n\n" +
+      "Project details:\n" + data.get("details")
+    );
+    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+  });
+</script>
+</body>
+</html>
